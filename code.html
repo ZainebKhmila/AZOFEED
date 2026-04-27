@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>AZOFEED</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo-container">
+        <img src="logo.png" alt="AZOFEED Logo">
+        <h1>AZOFEED 🌿</h1>
+    </div>
+
+    <p class="slogan">Plus de croissance, moins de coût</p>
+</header>
+
+<nav>
+    <a href="#products">Produits</a>
+    <a href="#cart">Panier</a>
+    <a href="#order">Commande</a>
+</nav>
+
+<section class="hero">
+    <h2>Une nouvelle génération d’aliments</h2>
+    <p>Naturel • Économique • Durable</p>
+</section>
+
+<!-- PRODUITS -->
+<section id="products">
+    <h2>Nos Produits</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="volaille.png" alt="">
+            <h3>🐔 AZOFEED Volaille</h3>
+            <p>25kg - Croissance rapide</p>
+            <p class="price">25 DT</p>
+            <button onclick="addToCart('Volaille',25)">Ajouter</button>
+        </div>
+<div class="card">
+            <img src="volaille.png" alt="">
+            <h3>🐔 AZOFEED Volaille</h3>
+            <p>10kg - Croissance rapide</p>
+            <p class="price">10 DT</p>
+            <button onclick="addToCart('Volaille',25)">Ajouter</button>
+        </div>
+<div class="card">
+            <img src="volaille.png" alt="">
+            <h3>🐔 AZOFEED Volaille</h3>
+            <p>50kg - Croissance rapide</p>
+            <p class="price">50 DT</p>
+            <button onclick="addToCart('Volaille',25)">Ajouter</button>
+        </div>
+<div class="card">
+            <img src="vol pro.png" alt="">
+            <h3> AZOFEED Volaille Pro</h3>
+            <p>25kg - Engraissement naturel</p>
+            <p class="price">30 DT</p>
+            <button onclick="addToCart('Ovin',22)">Ajouter</button>
+        </div>
+        <div class="card">
+            <img src="ovin.png" alt="">
+            <h3> AZOFEED Ovin</h3>
+            <p>25kg - Engraissement naturel</p>
+            <p class="price">27.5 DT</p>
+            <button onclick="addToCart('Ovin',22)">Ajouter</button>
+        </div>
+<div class="card">
+            <img src="ovin.png" alt="">
+            <h3> AZOFEED Ovin</h3>
+            <p>10kg - Engraissement naturel</p>
+            <p class="price">11 DT</p>
+            <button onclick="addToCart('Ovin',22)">Ajouter</button>
+        </div>
+<div class="card">
+            <img src="ovin.png" alt="">
+            <h3> AZOFEED Ovin</h3>
+            <p>50kg - Engraissement naturel</p>
+            <p class="price">55 DT</p>
+            <button onclick="addToCart('Ovin',22)">Ajouter</button>
+        </div>
+<div class="card">
+            <img src="poisson.png" alt="">
+            <h3> AZOFEED Poissons </h3>
+            <p>1kg - Engraissement naturel</p>
+            <p class="price">3DT</p>
+            <button onclick="addToCart('Ovin',22)">Ajouter</button>
+        </div>
+ <div class="card">
+            <img src="ovin pro.png" alt="">
+            <h3>🐑 AZOFEED Ovin Pro</h3>
+            <p>25kg - Engraissement naturel</p>
+            <p class="price">32.5 DT</p>
+            <button onclick="addToCart('Ovin',22)">Ajouter</button>
+        </div>
+<div class="card">
+            <img src="bovin.png" alt="">
+            <h3> AZOFEED Bovin</h3>
+            <p>25kg - Engraissement naturel</p>
+            <p class="price">27.5 DT</p>
+            <button onclick="addToCart('Ovin',22)">Ajouter</button>
+        </div>
+<div class="card">
+            <img src="bovin.png" alt="">
+            <h3> AZOFEED Bovin</h3>
+            <p>10kg - Engraissement naturel</p>
+            <p class="price">11DT</p>
+            <button onclick="addToCart('Ovin',22)">Ajouter</button>
+        </div>
+<div class="card">
+            <img src="bovin.png" alt="">
+            <h3> AZOFEED Bovin</h3>
+            <p>50kg - Engraissement naturel</p>
+            <p class="price">55 DT</p>
+            <button onclick="addToCart('Ovin',22)">Ajouter</button>
+        </div>
+    </div>
+</section>
+
+<!-- PANIER -->
+<section id="cart">
+    <h2>Panier 🛒</h2>
+    <ul id="cart-items"></ul>
+    <h3>Total: <span id="total">0</span> DT</h3>
+</section>
+
+<!-- FORMULAIRE -->
+<section id="order">
+    <h2>Passer une commande</h2>
+
+    <form onsubmit="submitOrder(event)">
+        <input type="text" placeholder="Nom" required>
+        <input type="text" placeholder="Téléphone" required>
+        <textarea placeholder="Adresse"></textarea>
+        <button type="submit">Commander</button>
+    </form>
+
+    <p id="msg"></p>
+</section>
+
+<footer>
+    <p>© 2026 AZOFEED - Produit écologique 🌱</p>
+</footer>
+
+<script>
+let total = 0;
+
+function addToCart(product, price){
+    let li = document.createElement("li");
+    li.textContent = product + " - " + price + " DT ";
+
+    let btn = document.createElement("button");
+    btn.textContent = "❌";
+    btn.onclick = function(){
+        li.remove();
+        total -= price;
+        document.getElementById("total").textContent = total;
+    };
+
+    li.appendChild(btn);
+    document.getElementById("cart-items").appendChild(li);
+
+    total += price;
+    document.getElementById("total").textContent = total;
+}
+
+function submitOrder(e){
+    e.preventDefault();
+    document.getElementById("msg").textContent = "✅ Commande envoyée !";
+}
+</script>
+
+</body>
+</html>
